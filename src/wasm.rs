@@ -56,7 +56,11 @@ pub fn find_virtual_duplicates(entries_text: &str, min_size: usize) -> String {
             hashed_count += 1;
             let mut hasher = Sha256::new();
             hasher.update(content.as_bytes());
-            let digest: String = hasher.finalize().iter().map(|b| format!("{b:02x}")).collect();
+            let digest: String = hasher
+                .finalize()
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect();
             by_hash.entry(digest).or_default().push(name);
         }
         for (hash, mut names) in by_hash {

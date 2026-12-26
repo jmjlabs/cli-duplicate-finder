@@ -13,5 +13,8 @@ fn reports_duplicate_group_and_reclaimable_bytes() {
         .arg(dir.path())
         .assert()
         .success()
-        .stdout(predicate::str::contains("Group 1").and(predicate::str::contains("12 bytes reclaimable")));
+        .stdout(
+            predicate::str::contains("Group 1")
+                .and(predicate::str::contains("12 bytes reclaimable")),
+        );
 }

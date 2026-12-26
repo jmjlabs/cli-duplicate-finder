@@ -5,7 +5,11 @@ use clap::Parser;
 use cli_duplicate_finder::find_duplicates;
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-duplicate-finder", version, about = "Find duplicate files using size pre-filtering and SHA-256")]
+#[command(
+    name = "cli-duplicate-finder",
+    version,
+    about = "Find duplicate files using size pre-filtering and SHA-256"
+)]
 struct Cli {
     /// Minimum file size in bytes to consider
     #[arg(short = 'm', long = "min-size", default_value_t = 1)]
