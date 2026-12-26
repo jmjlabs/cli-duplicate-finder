@@ -3,6 +3,9 @@ use std::fs::{self, File};
 use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 use sha2::{Digest, Sha256};
 
 #[derive(Debug, Clone)]
