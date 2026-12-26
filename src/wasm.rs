@@ -99,7 +99,7 @@ pub fn find_virtual_duplicates(entries_text: &str, min_size: usize) -> String {
     }
 
     format!(
-        "{\"files\":{},\"hashed\":{},\"groups\":{},\"wasted\":{},\"report\":\"{}\"}",
+        "{{\"files\":{},\"hashed\":{},\"groups\":{},\"wasted\":{},\"report\":\"{}\"}}",
         total_files,
         hashed_count,
         groups.len(),
